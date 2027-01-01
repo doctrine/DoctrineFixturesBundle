@@ -319,8 +319,10 @@ You can also customize purging behavior significantly more and implement a custo
 
     // src/Purger/CustomPurgerFactory.php
     namespace App\Purger;
-    // ...
+
     use Doctrine\Bundle\FixturesBundle\Purger\PurgerFactory;
+    use Doctrine\Common\DataFixtures\Purger\PurgerInterface;
+    use Doctrine\ORM\EntityManagerInterface;
 
     class CustomPurgerFactory implements PurgerFactory
     {
@@ -344,8 +346,8 @@ The next step is to register our custom purger factory and specify its alias.
 
     .. code-block:: xml
 
-        <!-- config/services.xml -->
         <?xml version="1.0" encoding="UTF-8" ?>
+        <!-- config/services.xml -->
         <container xmlns="http://symfony.com/schema/dic/services"
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://symfony.com/schema/dic/services
@@ -363,12 +365,12 @@ The next step is to register our custom purger factory and specify its alias.
         // config/services.php
         namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        use App\Purger\CustomerPurgerFactory;
+        use App\Purger\CustomPurgerFactory;
 
         return function(ContainerConfigurator $configurator): void {
             $services = $configurator->services();
 
-            $services->set(CustomerPurgerFactory::class)
+            $services->set(CustomPurgerFactory::class)
                 ->tag('doctrine.fixtures.purger_factory', ['alias' => 'my_purger'])
             ;
         };
